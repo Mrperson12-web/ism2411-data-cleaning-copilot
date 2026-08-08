@@ -65,6 +65,10 @@ def remove_invalid_rows(df):
 
     df = df[(df["price"] >= 0) & (df["qty"] >= 0)]
 
+    # Reset the index after removing invalid rows so the cleaned dataset
+    # has a continuous row index.
+    df = df.reset_index(drop=True)
+
     return df
 
 
