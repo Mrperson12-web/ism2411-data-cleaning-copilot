@@ -6,10 +6,7 @@ import pandas as pd
 
 
 
-# Load the raw sales file and parse its whitespace-separated fields.
-# The raw file contains quoted text and inconsistent/missing values.
-# Load the raw sales file while preserving missing values.
-# The file is comma-separated, but contains extra spaces around fields.
+
 def load_data(file_path: str):
     """Load the messy sales data into a pandas DataFrame."""
     df = pd.read_csv(
@@ -61,7 +58,7 @@ def handle_missing_values(df):
 
 
 # Remove negative prices and quantities.
-# Negative sales values are treated as data-entry errors.
+# Negative sales values are treated as data-entry errors and removed.
 def remove_invalid_rows(df):
     """Remove rows with negative prices or quantities."""
     df = df.copy()
